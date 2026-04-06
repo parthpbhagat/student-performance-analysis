@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Performance Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <nav class="nav">
+          <div class="brand">
+            <span class="brand-mark">SP</span>
+            <div>
+              <p>Student Performance</p>
+              <span>Streamlit-free frontend</span>
+            </div>
+          </div>
+          <a class="ghost-link" href="#predictor">Open Predictor</a>
+        </nav>
+
+        <div class="hero-grid">
+          <section class="hero-copy">
+            <p class="eyebrow">Academic Intelligence Dashboard</p>
+            <h1>Student data ne clean web frontend ma live visualize karo.</h1>
+            <p class="hero-text">
+              Dataset summary, pass-rate trends ane instant student prediction ek single interface ma.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-btn" href="#dashboard">View Dashboard</a>
+              <a class="secondary-btn" href="#predictor">Try Prediction</a>
+            </div>
+          </section>
+
+          <aside class="hero-panel">
+            <p class="panel-label">Live overview</p>
+            <div class="hero-stats" id="heroStats"></div>
+          </aside>
+        </div>
+      </header>
+
+      <main>
+        <section class="section" id="dashboard">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Dashboard</p>
+              <h2>Dataset summary</h2>
+            </div>
+            <p class="section-copy">
+              CSV ma thi direct loaded metrics ane performance patterns.
+            </p>
+          </div>
+
+          <div class="summary-grid" id="summaryGrid"></div>
+          <div class="chart-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Study hours distribution</h3>
+                <span>Pass rate by bucket</span>
+              </div>
+              <div class="chart" id="studyHoursChart"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Attendance impact</h3>
+                <span>Attendance buckets</span>
+              </div>
+              <div class="chart" id="attendanceChart"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Previous marks trend</h3>
+                <span>Marks buckets</span>
+              </div>
+              <div class="chart" id="marksChart"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section split-section" id="predictor">
+          <article class="panel predictor-panel">
+            <div class="panel-head">
+              <h2>Student Result Predictor</h2>
+              <span>Notebook logic + trained coefficients</span>
+            </div>
+            <form id="predictForm" class="predict-form">
+              <label>
+                Study Hours
+                <input type="number" name="study_hours" min="0" max="10" step="0.1" value="6" required />
+              </label>
+              <label>
+                Attendance
+                <input type="number" name="attendance" min="30" max="100" step="1" value="75" required />
+              </label>
+              <label>
+                Previous Marks
+                <input type="number" name="previous_marks" min="20" max="100" step="1" value="65" required />
+              </label>
+              <button type="submit" class="primary-btn full-width">Predict Result</button>
+            </form>
+            <div class="result-card" id="predictResult">
+              <p class="muted">Form submit karo to prediction ahi dekhase.</p>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <h2>Top Student Samples</h2>
+              <span>High-performing records</span>
+            </div>
+            <div class="student-list" id="topStudents"></div>
+          </article>
+        </section>
+
+        <section class="section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Preview</p>
+              <h2>Dataset sample rows</h2>
+            </div>
+            <p class="section-copy">Quick table preview for validation.</p>
+          </div>
+          <article class="panel table-panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Study Hours</th>
+                    <th>Attendance</th>
+                    <th>Previous Marks</th>
+                    <th>Result</th>
+                  </tr>
+                </thead>
+                <tbody id="previewTable"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
